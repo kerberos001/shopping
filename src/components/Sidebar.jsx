@@ -2,15 +2,16 @@
 import { useState } from 'react';
 import styles from './Sidebar.module.scss';
 import { useFlowStore } from '../stores/Flow.store';
-import { CATEGORIES, IS_DESKTOP, ITEMS } from '../constans/constans';
+import { CATEGORIES, isDesktop, ITEMS } from '../constans/constans';
 
 const Sidebar = ({ categories, onDeleteList }) => {
-  const { showLists, selectedListId, toggleShowLists, setSelectedListId, setShowNewItems, setSelectedOption } = useFlowStore();
+  const { showLists, selectedListId, setShowLists, setSelectedListId, setShowNewItems, setSelectedOption } = useFlowStore();
 
   const handleSelect = (id) => {
     setSelectedListId(id);
-    if ( !IS_DESKTOP ) {
-      toggleShowLists(); // Cierra el menú al seleccionar en móvil
+    console.log("Selected List ID:", isDesktop(), window.innerWidth >= 768);
+    if ( !isDesktop() ) {
+      setShowLists(false); // Cierra el menú al seleccionar en móvil
     }
     
   };
@@ -63,7 +64,7 @@ const Sidebar = ({ categories, onDeleteList }) => {
       <div className={styles.bottomNav}>
         <button 
           className={`${styles.navBtn} ${showLists ? styles.btnActive : ''}`} 
-          onClick={toggleShowLists}
+          onClick={() => setShowLists(!showLists)}
         >
           <span className={styles.btnIcon}>📋</span>
           <span>Lists</span>

@@ -6,7 +6,7 @@ interface FlowState {
     showNewItems: boolean;
     selectedListId: number;
     selectedOption: SelectedOptionType;
-    toggleShowLists: () => void;
+    setShowLists: (showLists: boolean) => void;
     setSelectedListId: (id: number) => void;
     setShowNewItems: () => void;
     setSelectedOption: (option: SelectedOptionType) => void;
@@ -17,7 +17,7 @@ export const useFlowStore = create<FlowState>((set) => ({
     showNewItems: false,
     selectedOption: CATEGORIES,
     selectedListId: 0,
-    toggleShowLists: () => set((state) => ({ showLists: !state.showLists })),
+    setShowLists: (showLists: boolean) => set({ showLists }),
     setSelectedListId: (id: number) => set({ selectedListId: id }),
     setShowNewItems: () => set((state) => ({ showNewItems: !state.showNewItems })),
     setSelectedOption: (option: SelectedOptionType) => set({ selectedOption: option }),

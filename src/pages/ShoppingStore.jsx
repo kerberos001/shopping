@@ -7,7 +7,7 @@ import { createShoppingList, deleteShoppingList, fetchShoppingLists } from '../s
 import { useFlowStore } from '../stores/Flow.store';
 import { createItem, deleteItem, fetchItems, toggleItemStatus } from '../services/Item.services';
 import AddItemForm from '../components/AddItemForm';
-import { IS_DESKTOP, ITEMS } from '../constans/constans';
+import { isDesktop, ITEMS } from '../constans/constans';
 
 
 
@@ -82,7 +82,6 @@ function ShoppingStore() {
 
   const loadDataShoppingLists = async () => {
     const data = await fetchShoppingLists();
-    console.log('Fetched shopping lists:', data);
     setAllLists(data);
   } 
 
@@ -92,8 +91,7 @@ function ShoppingStore() {
   }
   
   useEffect(() => { 
-    console.log('Show Lists changed:', showLists);
-    if (showLists && !IS_DESKTOP) {
+    if (showLists && !isDesktop()) {
       loadDataShoppingLists();
     }
 
@@ -102,7 +100,6 @@ function ShoppingStore() {
   useEffect(() => {
     const loadItems = async () => {
           const data = await fetchItems(selectedListId);
-          console.log(`Fetched items for list ${selectedListId}:`, data);
           setAllItems(data);
         }  
     
@@ -114,7 +111,7 @@ function ShoppingStore() {
 
 
 useEffect(() => {
-  if ( IS_DESKTOP ) {
+  if ( isDesktop() ) {
     loadDataShoppingLists(); 
   }
 }, []);
