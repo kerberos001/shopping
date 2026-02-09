@@ -1,0 +1,70 @@
+@import '../styles/variables';
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  padding: 16px; // Evita que toque los bordes físicos del celular
+}
+
+.formCard {
+  background: white;
+  width: 100%;
+  max-width: 400px;
+  padding: 1.5rem;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.title {
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.inputGroup {
+  display: flex;
+  flex-wrap: wrap; // ESTO ES CLAVE: permite que los elementos bajen si no caben
+  gap: 10px;
+
+  input {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px; // Evita el zoom automático en iOS
+  }
+
+  .inputName {
+    flex: 1 1 100%; // En pantallas pequeñas toma todo el ancho
+    
+    @media (min-width: 400px) {
+      flex: 2; // En pantallas más anchas comparte espacio
+    }
+  }
+
+  .inputQty {
+    flex: 1 1 80px; // Ancho mínimo de 80px
+  }
+
+  .btnAdd {
+    flex: 1 1 100%; // El botón toma todo el ancho en móvil para ser fácil de tocar
+    background-color: #26a69a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    font-weight: bold;
+    cursor: pointer;
+
+    @media (min-width: 400px) {
+      flex: 0 0 auto; // En desktop vuelve a su tamaño normal
+    }
+  }
+}

@@ -1,0 +1,7 @@
+// src/styles/_mixins.scss
+@import './variables';
+@mixin desktop {
+  @media (min-width: #{$breakpoint-mobile}) {
+    @content;
+  }
+}
